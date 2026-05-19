@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anne Studio</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f7f3ee;
+color:#111;
+overflow-x:hidden;
+}
+
+/* PATTERN */
+
+body::before{
+content:"✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦";
+position:fixed;
+inset:0;
+font-size:28px;
+line-height:90px;
+word-spacing:35px;
+opacity:.04;
+pointer-events:none;
+z-index:-1;
+}
+
+/* GERAL */
+
+.hidden{
+display:none!important;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+
+.login{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:25px;
+}
+
+.loginbox{
+width:100%;
+max-width:420px;
+background:white;
+padding:35px 25px;
+border-radius:35px;
+box-shadow:0 10px 35px rgba(0,0,0,.08);
+text-align:center;
+border:1px solid #e7e0d7;
+}
+
+.logo{
+font-size:70px;
+margin-bottom:10px;
+}
+
+h1,h2{
+text-align:center;
+color:#111;
+}
+
+.sub{
+text-align:center;
+color:#555;
+font-weight:bold;
+margin-top:8px;
+}
+
+/* TOPO */
+
+.topo{
+background:white;
+border-radius:35px;
+padding:28px;
+box-shadow:0 10px 30px rgba(0,0,0,.06);
+position:relative;
+overflow:hidden;
+border:1px solid #ece5dd;
+}
+
+.topo::after{
+content:"ANNE";
+position:absolute;
+right:20px;
+bottom:-15px;
+font-size:85px;
+font-weight:bold;
+opacity:.03;
+}
+
+/* INPUTS */
+
+label{
+display:block;
+margin-top:13px;
+font-weight:bold;
+color:#111;
+}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+margin-top:7px;
+border-radius:18px;
+border:1px solid #d9d0c6;
+background:#fff;
+font-size:15px;
+color:#111;
+}
+
+textarea{
+height:90px;
+resize:none;
+}
+
+/* BOTÕES */
+
+button{
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+.btn{
+width:100%;
+padding:15px;
+margin-top:15px;
+border-radius:18px;
+background:#111;
+color:white;
+font-size:15px;
+transition:.2s;
+}
+
+.btn:hover{
+transform:scale(1.01);
+}
+
+.btn-light{
+background:#f5f2ee;
+color:#111;
+border:1px solid #d8d0c7;
+}
+
+/* CARDS */
+
+.card{
+background:white;
+border-radius:30px;
+padding:22px;
+margin-top:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+border:1px solid #ece5dd;
+}
+
+/* RESUMO */
+
+.resumo{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px;
+margin-top:18px;
+}
+
+.boxResumo{
+background:#faf8f5;
+padding:18px;
+border-radius:22px;
+text-align:center;
+}
+
+.valor{
+font-size:24px;
+font-weight:bold;
+margin-top:8px;
+color:#111;
+}
+
+/* GRÁFICO */
+
+.graficoBox{
+display:flex;
+justify-content:center;
+margin-top:25px;
+}
+
+.donut{
+width:170px;
+height:170px;
+border-radius:50%;
+background:conic-gradient(
+#111 0deg,
+#111 180deg,
+#d4d4d4 180deg,
+#d4d4d4 360deg
+);
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.donut::after{
+content:"";
+width:100px;
+height:100px;
+background:#fff;
+border-radius:50%;
+position:absolute;
+}
+
+.donutText{
+position:absolute;
+z-index:2;
+font-weight:bold;
+text-align:center;
+color:#111;
+}
+
+/* TABELA */
+
+.tabela{
+overflow:auto;
+margin-top:15px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:950px;
+}
+
+th{
+background:#111;
+color:white;
+padding:14px;
+font-size:14px;
+}
+
+td{
+padding:12px;
+text-align:center;
+background:#fff;
+border-bottom:1px solid #ece5dd;
+font-size:13px;
+}
+
+.statusPago{
+color:#1d8f3c;
+font-weight:bold;
+}
+
+.statusNao{
+color:#c52b2b;
+font-weight:bold;
+}
+
+.statusEntrega{
+color:#111;
+font-weight:bold;
+}
+
+.btnMini{
+padding:8px 10px;
+border-radius:12px;
+font-size:12px;
+margin:2px;
+background:#111;
+color:white;
+}
+
+.delete{
+background:#a52a2a;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+.resumo{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.resumo{
+grid-template-columns:1fr;
+}
+
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+margin-top:25px;
+font-size:12px;
+color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div class="login" id="login">
+
+<div class="loginbox">
+
+<div class="logo">🖤</div>
+
+<h1>Anne Studio</h1>
+
+<p class="sub">
+Painel premium de identidade visual ✦
+</p>
+
+<input type="password" id="senha" placeholder="Digite a senha">
+
+<button class="btn" onclick="entrar()">
+Entrar
+</button>
+
+</div>
+
+</div>
+
+<!-- APP -->
+
+<div class="container hidden" id="app">
+
+<div class="topo">
+
+<div class="logo" style="font-size:50px;">
+✦
+</div>
+
+<h1>Anne Studio</h1>
+
+<p class="sub">
+Pedidos • financeiro • organização premium
+</p>
+
+</div>
+
+<!-- RESUMO -->
+
+<div class="card">
+
+<h2>Resumo financeiro</h2>
+
+<label>Gasto com anúncio</label>
+<input type="number" id="gastoAnuncio" placeholder="Ex: 35" oninput="salvarGasto()">
+
+<div class="graficoBox">
+
+<div class="donut" id="donut">
+
+<div class="donutText" id="donutText">
+0%
+</div>
+
+</div>
+
+</div>
+
+<div class="resumo">
+
+<div class="boxResumo">
+<div>Entradas</div>
+<div class="valor" id="totalEntrou">
+R$0
+</div>
+</div>
+
+<div class="boxResumo">
+<div>Saídas</div>
+<div class="valor" id="totalSaiu">
+R$0
+</div>
+</div>
+
+<div class="boxResumo">
+<div>Lucro</div>
+<div class="valor" id="lucro">
+R$0
+</div>
+</div>
+
+<div class="boxResumo">
+<div>Pedidos</div>
+<div class="valor" id="qtdPedidos">
+0
+</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- NOVO PEDIDO -->
+
+<div class="card">
+
+<h2>Novo pedido</h2>
+
+<label>Cliente</label>
+<input type="text" id="cliente">
+
+<label>Serviço</label>
+
+<select id="servico">
+
+<option>Logotipo</option>
+<option>Marca d’água</option>
+<option>Refazer logo</option>
+
+</select>
+
+<label>Valor</label>
+<input type="number" id="valor" placeholder="Digite o valor">
+
+<label>Data</label>
+<input type="date" id="data">
+
+<label>Horário do pagamento</label>
+<input type="time" id="hora">
+
+<label>Pago?</label>
+
+<select id="pago">
+<option value="sim">Sim</option>
+<option value="nao">Não</option>
+</select>
+
+<label>Entregue?</label>
+
+<select id="entregue">
+<option value="nao">Não</option>
+<option value="sim">Sim</option>
+</select>
+
+<label>Observação</label>
+
+<textarea id="obs"></textarea>
+
+<button class="btn" onclick="adicionarPedido()">
+Salvar pedido
+</button>
+
+</div>
+
+<!-- TABELA -->
+
+<div class="card">
+
+<h2>Pedidos</h2>
+
+<div class="tabela">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Cliente</th>
+<th>Serviço</th>
+<th>Valor</th>
+<th>Data</th>
+<th>Hora</th>
+<th>Pago</th>
+<th>Entregue</th>
+<th>Obs</th>
+<th>Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tabelaPedidos"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<footer>
+Anne Studio ✦
+</footer>
+
+</div>
+
+<script>
+let pedidos=
+JSON.parse(localStorage.getItem("annePedidos"))||[];
+
+let gasto=
+Number(localStorage.getItem("anneGasto"))||0;
+
+document.getElementById("gastoAnuncio").value=
+gasto||"";
+
+function entrar(){
+
+let senha=
+document.getElementById("senha").value;
+
+if(senha==="flores35"){
+
+document.getElementById("login").style.display="none";
+
+document.getElementById("app").classList.remove("hidden");
+
+atualizar();
+
+}else{
+
+alert("Senha incorreta.");
+
+}
+
+}
+
+function dinheiro(v){
+
+return Number(v).toLocaleString(
+"pt-BR",
+{
+style:"currency",
+currency:"BRL"
+});
+
+}
+
+function salvar(){
+
+localStorage.setItem(
+"annePedidos",
+JSON.stringify(pedidos));
+
+}
+
+function salvarGasto(){
+
+gasto=
+Number(
+document.getElementById("gastoAnuncio").value
+)||0;
+
+localStorage.setItem(
+"anneGasto",
+gasto);
+
+atualizarResumo();
+
+}
+
+function adicionarPedido(){
+
+let cliente=
+document.getElementById("cliente").value;
+
+let servico=
+document.getElementById("servico").value;
+
+let valor=
+Number(document.getElementById("valor").value);
+
+let data=
+document.getElementById("data").value;
+
+let hora=
+document.getElementById("hora").value;
+
+let pago=
+document.getElementById("pago").value;
+
+let entregue=
+document.getElementById("entregue").value;
+
+let obs=
+document.getElementById("obs").value;
+
+if(!cliente||!valor||!data){
+
+alert("Preencha cliente, valor e data.");
+
+return;
+
+}
+
+pedidos.push({
+cliente,
+servico,
+valor,
+data,
+hora,
+pago,
+entregue,
+obs
+});
+
+salvar();
+
+document.getElementById("cliente").value="";
+document.getElementById("valor").value="";
+document.getElementById("data").value="";
+document.getElementById("hora").value="";
+document.getElementById("obs").value="";
+
+atualizar();
+
+}
+
+function excluir(index){
+
+if(confirm("Excluir pedido?")){
+
+pedidos.splice(index,1);
+
+salvar();
+
+atualizar();
+
+}
+
+}
+
+function mudarPago(index){
+
+pedidos[index].pago=
+pedidos[index].pago==="sim"
+?"nao"
+:"sim";
+
+salvar();
+
+atualizar();
+
+}
+
+function mudarEntrega(index){
+
+pedidos[index].entregue=
+pedidos[index].entregue==="sim"
+?"nao"
+:"sim";
+
+salvar();
+
+atualizar();
+
+}
+
+function atualizarResumo(){
+
+let entrou=
+pedidos
+.filter(p=>p.pago==="sim")
+.reduce((s,p)=>s+p.valor,0);
+
+let saiu=gasto;
+
+let lucro=entrou-saiu;
+
+document.getElementById("totalEntrou").innerText=
+dinheiro(entrou);
+
+document.getElementById("totalSaiu").innerText=
+dinheiro(saiu);
+
+document.getElementById("lucro").innerText=
+dinheiro(lucro);
+
+document.getElementById("qtdPedidos").innerText=
+pedidos.length;
+
+let total=entrou+saiu;
+
+let perc=
+total===0
+?0
+:Math.round((entrou/total)*100);
+
+let graus=
+total===0
+?0
+:(entrou/total)*360;
+
+document.getElementById("donut").style.background=
+`conic-gradient(
+#111 0deg,
+#111 ${graus}deg,
+#d4d4d4 ${graus}deg,
+#d4d4d4 360deg
+)`;
+
+document.getElementById("donutText").innerHTML=
+`${perc}%<br>entrada`;
+
+}
+
+function atualizarTabela(){
+
+let tabela=
+document.getElementById("tabelaPedidos");
+
+tabela.innerHTML="";
+
+pedidos
+.slice()
+.reverse()
+.forEach((p,index)=>{
+
+tabela.innerHTML+=`
+
+<tr>
+
+<td>${p.cliente}</td>
+
+<td>${p.servico}</td>
+
+<td>${dinheiro(p.valor)}</td>
+
+<td>${p.data}</td>
+
+<td>${p.hora||"-"}</td>
+
+<td class="${
+p.pago==="sim"
+?"statusPago"
+:"statusNao"
+}">
+${p.pago==="sim"
+?"Pago"
+:"Não"}
+</td>
+
+<td class="${
+p.entregue==="sim"
+?"statusEntrega"
+:"statusNao"
+}">
+${p.entregue==="sim"
+?"Entregue"
+:"Pendente"}
+</td>
+
+<td>${p.obs||"-"}</td>
+
+<td>
+
+<button
+class="btnMini"
+onclick="mudarPago(${pedidos.length-1-index})">
+Pago
+</button>
+
+<button
+class="btnMini"
+onclick="mudarEntrega(${pedidos.length-1-index})">
+Entrega
+</button>
+
+<button
+class="btnMini delete"
+onclick="excluir(${pedidos.length-1-index})">
+X
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+function atualizar(){
+
+atualizarResumo();
+
+atualizarTabela();
+
+}
+</script>
+
+</body>
+</html>
